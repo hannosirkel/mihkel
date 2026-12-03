@@ -314,7 +314,9 @@ class ApiClient:
                     payload = parse_response(response.read())
                     return payload
             except urllib.error.HTTPError as error:
-                payload = parse_response(error.read(), allow_empty=True)
+                # Close the error's response: Python 3.15 warns about an unclosed one.
+                with error:
+                    payload = parse_response(error.read(), allow_empty=True)
                 if error.code in RETRYABLE_STATUS_CODES and attempt + 1 < attempts:
                     time.sleep(0.2 * (attempt + 1))
                     continue
@@ -385,7 +387,8 @@ class WebhookClient:
                     self.webhook_key,
                 )
         except urllib.error.HTTPError as error:
-            payload = parse_response(error.read(), allow_empty=True)
+            with error:
+                payload = parse_response(error.read(), allow_empty=True)
             message = response_message(payload, f"HTTP {error.code}")
             raise ApiError(
                 "http",
