@@ -26,14 +26,14 @@ jobs:
         # actions/setup-python v7.1.0
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.15.2'
+          python-version: '3.15.3'
 
       - name: Install validation tooling
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install --yes bats shellcheck
-          python -m pip install 'ruff==0.17.6'
+          python -m pip install 'ruff==0.17.7'
 
       - name: Run canonical validation
         # Tests, the generator round trip, `ruff check`, and `shellcheck`.
@@ -92,7 +92,7 @@ jobs:
         # actions/setup-python v7.1.0
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.15.2'
+          python-version: '3.15.3'
 
       - name: Lint the workflows
         # A workflow is the shortest path from a pull request to a token, and
