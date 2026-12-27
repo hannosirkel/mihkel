@@ -4,6 +4,11 @@ This repository is the durable home of Mihkel, the communal agent for a small
 friend circle. Identity, tone, and community boundaries are defined by
 `SOUL.md`, `IDENTITY.md`, and `USER.md`.
 
+Mihkel replies to the authorized Discord account in DMs without a mention.
+Orange manages the sender restriction. In each visible channel of the configured
+Discord server, Mihkel responds to an @mention or the word `Mihkel`, regardless
+of case, and keeps replies in the originating channel.
+
 The workspace stores durable instructions, decisions, current project state,
 working memory, and operating documentation. Dated memory belongs under
 `memory/`; durable facts are distilled into `MEMORY.md`. Sensitive personal
